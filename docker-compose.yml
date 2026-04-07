@@ -1,0 +1,73 @@
+version: '3.9'
+
+# ============================================================
+# iTemp
+# ============================================================
+# Serviços:
+#   postgres  - Banco de dados PostgreSQL 16
+#   api       - Backend ASP.NET Core 8 (porta 5000)
+#   web       - Frontend Vue.js via Nginx (porta 80)
+#
+# NOTA: .NET MAUI é um app nativo (Android/iOS/Windows/macOS)
+# e não pode ser containerizado. Para executá-lo, abra o projeto
+# TemperaturaCidadeMAUI no Visual Studio com a stack rodando.
+# A URL da API já é configurada em MauiProgram.cs por plataforma:
+#   - Android Emulator : http://10.0.2.2:5000
+#   - Outros           : http://localhost:5000
+# ============================================================
+
+services:
+
+  # ── Banco de dados ─────────────────────────────────────────
+  postgres:
+    image: postgres:16
+    container_name: weather_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: weatherdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d weatherdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # ── Backend API ────────────────────────────────────────────
+  api:
+    build:
+      context: ./TemperaturaCidadeAPI
+      dockerfile: TemperaturaCidade.api/Dockerfile
+    container_name: weather_api
+    restart: on-failure
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "5000:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: >-
+        Host=postgres;Port=5432;Database=weatherdb;Username=postgres;Password=postgres
+
+  # ── Frontend Web ───────────────────────────────────────────
+  web:
+    build:
+      context: ./TemperaturaCidadeAPP
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ""
+    container_name: weather_web
+    restart: on-failure
+    ports:
+      - "5080:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:

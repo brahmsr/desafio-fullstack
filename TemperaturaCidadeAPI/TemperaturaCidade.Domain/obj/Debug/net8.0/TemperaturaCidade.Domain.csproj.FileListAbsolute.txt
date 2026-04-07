@@ -1,0 +1,12 @@
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\bin\Debug\net8.0\TemperaturaCidade.Domain.deps.json
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\bin\Debug\net8.0\TemperaturaCidade.Domain.dll
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\bin\Debug\net8.0\TemperaturaCidade.Domain.pdb
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\obj\Debug\net8.0\TemperaturaCidade.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\obj\Debug\net8.0\TemperaturaCidade.Domain.AssemblyInfoInputs.cache
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\obj\Debug\net8.0\TemperaturaCidade.Domain.AssemblyInfo.cs
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\obj\Debug\net8.0\TemperaturaCidade.Domain.csproj.CoreCompileInputs.cache
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\obj\Debug\net8.0\TemperaturaCidade.Domain.dll
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\obj\Debug\net8.0\refint\TemperaturaCidade.Domain.dll
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\obj\Debug\net8.0\TemperaturaCidade.Domain.pdb
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\obj\Debug\net8.0\ref\TemperaturaCidade.Domain.dll
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Domain\obj\Debug\net8.0\TemperaturaCidade.Domain.sourcelink.json

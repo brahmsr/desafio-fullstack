@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TemperaturaCidade.api</name>
+    </assembly>
+    <members>
+        <member name="M:TemperaturaCidade.api.Controllers.AuthController.Register(TemperaturaCidade.Application.DTOs.RegisterRequest,System.Threading.CancellationToken)">
+            <summary>Cria uma nova conta com e-mail e senha.</summary>
+        </member>
+        <member name="M:TemperaturaCidade.api.Controllers.AuthController.Login(TemperaturaCidade.Application.DTOs.LoginRequest,System.Threading.CancellationToken)">
+            <summary>Autentica com e-mail e senha e retorna um token JWT.</summary>
+        </member>
+        <member name="M:TemperaturaCidade.api.Controllers.WeatherController.RegisterByCity(TemperaturaCidade.api.Controllers.RegisterByCityRequest,System.Threading.CancellationToken,TemperaturaCidade.Domain.Enums.TemperatureUnit)">
+            <summary>Registra a temperatura atual de uma cidade.</summary>
+        </member>
+        <member name="M:TemperaturaCidade.api.Controllers.WeatherController.RegisterByCoordinates(TemperaturaCidade.api.Controllers.RegisterByCoordinatesRequest,System.Threading.CancellationToken,TemperaturaCidade.Domain.Enums.TemperatureUnit)">
+            <summary>Registra a temperatura atual a partir de coordenadas geográficas.</summary>
+        </member>
+        <member name="M:TemperaturaCidade.api.Controllers.WeatherController.GetHistory(System.String,System.Nullable{System.Double},System.Nullable{System.Double},System.Threading.CancellationToken,System.Int32,System.Int32,TemperaturaCidade.Domain.Enums.TemperatureUnit)">
+            <summary>Retorna o histórico de temperaturas dos últimos 30 dias.</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,66 @@
+# ============================================================
+# iTemp - Produção (EC2 / VPS)
+# ============================================================
+# Pré-requisitos na EC2:
+#   1. cp .env.example .env && nano .env   (preencher segredos)
+#   2. docker compose -f docker-compose.prod.yml up -d --build
+#
+# Security Group EC2: liberar apenas 80 (HTTP) e 22 (SSH).
+# Portas 5000 e 5432 NÃO devem ser abertas.
+# ============================================================
+
+services:
+
+  # ── Banco de dados (sem porta exposta externamente) ────────
+  postgres:
+    image: postgres:16
+    container_name: weather_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # ── Backend API (sem porta exposta — acessível só via nginx) ─
+  api:
+    build:
+      context: ./TemperaturaCidadeAPI
+      dockerfile: TemperaturaCidade.api/Dockerfile
+    container_name: weather_api
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: >-
+        Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+      Jwt__Key: ${JWT_KEY}
+      Jwt__Issuer: ${JWT_ISSUER}
+      Jwt__Audience: ${JWT_AUDIENCE}
+      OpenWeatherMap__ApiKey: ${OPENWEATHER_API_KEY}
+
+  # ── Frontend Web ───────────────────────────────────────────
+  web:
+    build:
+      context: ./TemperaturaCidadeAPP
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ""
+    container_name: weather_web
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:

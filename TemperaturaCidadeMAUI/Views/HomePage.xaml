@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TemperaturaCidadeMAUI.Views.HomePage"
+             Shell.FlyoutBehavior="Flyout"
+             BackgroundColor="#d0fae5"
+             Title="HomePage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="10">
+
+            <!-- CARD 1: Cidade -->
+            <Border 
+                BackgroundColor="White"
+                Stroke="#e5e7eb"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Buscar por Cidade"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#007a55" />
+
+                    <Entry Placeholder="Digite o nome da cidade"
+                           Text="{Binding City}" />
+
+                    <Picker Title="Unidade"
+                        SelectedIndex="{Binding FromUnitCity}">
+                        <Picker.Items>
+                            <x:String>Celsius</x:String>
+                            <x:String>Fahrenheit</x:String>
+                            <x:String>Kelvin</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button Text="Obter Temperatura"
+                            IsEnabled="{Binding IsNotBusy}"
+                            Command="{Binding GetTemperatureByCityCommand}"
+                            BackgroundColor="#007a55"
+                            TextColor="White"
+                            CornerRadius="10" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- CARD 2: Latitude / Longitude -->
+            <Border 
+                BackgroundColor="White"
+                Stroke="#e5e7eb"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Buscar por Coordenadas"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#007a55" />
+
+                    <Entry Placeholder="Latitude"
+                           Keyboard="Numeric"
+                           Text="{Binding Latitude}" />
+
+                    <Entry Placeholder="Longitude"
+                           Keyboard="Numeric"
+                           Text="{Binding Longitude}" />
+
+                    <Picker Title="Unidade"
+                        SelectedIndex="{Binding FromUnitCoord}">
+                        <Picker.Items>
+                            <x:String>Celsius</x:String>
+                            <x:String>Fahrenheit</x:String>
+                            <x:String>Kelvin</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button Text="Obter Temperatura"
+                            IsEnabled="{Binding IsNotBusy}"
+                            Command="{Binding GetTemperatureByCoordinatesCommand}"
+                            BackgroundColor="#007a55"
+                            TextColor="White"
+                            CornerRadius="10" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Resultado -->
+            <Border 
+    BackgroundColor="White"
+    Stroke="#e5e7eb"
+    StrokeThickness="1"
+    StrokeShape="RoundRectangle 16"
+    Padding="20">
+                <Label Text="{Binding Result}"
+                   FontSize="14"
+                   TextColor="#333" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

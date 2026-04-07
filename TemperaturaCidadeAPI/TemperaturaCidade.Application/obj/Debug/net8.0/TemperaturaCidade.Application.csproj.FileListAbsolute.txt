@@ -1,0 +1,16 @@
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\bin\Debug\net8.0\TemperaturaCidade.Application.deps.json
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\bin\Debug\net8.0\TemperaturaCidade.Application.dll
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\bin\Debug\net8.0\TemperaturaCidade.Application.pdb
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\bin\Debug\net8.0\TemperaturaCidade.Domain.dll
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\bin\Debug\net8.0\TemperaturaCidade.Domain.pdb
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\TemperaturaCidade.Application.csproj.AssemblyReference.cache
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\TemperaturaCidade.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\TemperaturaCidade.Application.AssemblyInfoInputs.cache
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\TemperaturaCidade.Application.AssemblyInfo.cs
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\TemperaturaCidade.Application.csproj.CoreCompileInputs.cache
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\Temperat.9C9E4577.Up2Date
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\TemperaturaCidade.Application.dll
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\refint\TemperaturaCidade.Application.dll
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\TemperaturaCidade.Application.pdb
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\ref\TemperaturaCidade.Application.dll
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeAPI\TemperaturaCidade.Application\obj\Debug\net8.0\TemperaturaCidade.Application.sourcelink.json

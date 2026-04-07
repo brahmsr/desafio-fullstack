@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "TemperaturaCidade.Domain/1.0.0": {
+        "runtime": {
+          "TemperaturaCidade.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "TemperaturaCidade.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

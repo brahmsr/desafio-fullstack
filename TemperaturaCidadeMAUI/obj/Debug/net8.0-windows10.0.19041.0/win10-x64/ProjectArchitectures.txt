@@ -1,0 +1,1 @@
+D:\projetos\Csharp\TemperaturaCidade\TemperaturaCidadeMAUI\TemperaturaCidadeMAUI.csproj;x64

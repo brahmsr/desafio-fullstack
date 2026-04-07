@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TemperaturaCidadeMAUI.Views.HistoryPage"
+             Shell.FlyoutBehavior="Flyout"
+             BackgroundColor="#d0fae5"
+             Title="Histórico">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label
+                Text="Histórico de Temperaturas"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="#007a55" />
+
+            <!-- Filtros -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#e5e7eb"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Busca por Cidade -->
+                    <Label Text="Buscar por Cidade"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#007a55" />
+
+                    <Entry x:Name="CityEntry"
+                           Placeholder="Digite o nome da cidade (opcional)"
+                           Text="{Binding SearchCity}" />
+
+                    <!-- Busca por Coordenadas -->
+                    <Label Text="Ou por Coordenadas"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#007a55"
+                           Margin="0,10,0,0" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Entry x:Name="LatitudeEntry"
+                               Placeholder="Latitude"
+                               Keyboard="Numeric"
+                               Text="{Binding SearchLatitude}"/>
+
+                        <Entry x:Name="LongitudeEntry"
+                               Placeholder="Longitude"
+                               Keyboard="Numeric"
+                               Text="{Binding SearchLongitude}"/>
+                    </HorizontalStackLayout>
+
+                    <!-- Seleção de Unidade -->
+                    <Label Text="Unidade de Temperatura"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#007a55"
+                           Margin="0,10,0,0" />
+
+                    <Picker x:Name="UnitPicker"
+                            Title="Selecione a unidade"
+                            SelectedIndex="{Binding SelectedUnitIndex}">
+                        <Picker.Items>
+                            <x:String>Celsius</x:String>
+                            <x:String>Fahrenheit</x:String>
+                            <x:String>Kelvin</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <!-- Botão Pesquisar -->
+                    <Button Text="Pesquisar"
+                            Command="{Binding SearchCommand}"
+                            BackgroundColor="#007a55"
+                            TextColor="White"
+                            CornerRadius="10"
+                            Margin="0,10,0,0" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Resultados -->
+            <Label Text="{Binding ResultMessage}"
+                   FontSize="12"
+                   TextColor="#007a55"
+                   IsVisible="{Binding ShowResultMessage}" />
+
+            <!-- CollectionView -->
+            <CollectionView x:Name="HistoryCollectionView"
+                            ItemsSource="{Binding WeatherHistory}"
+                            SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            BackgroundColor="White"
+                            Stroke="#e5e7eb"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="15"
+                            Margin="0,8">
+                            <VerticalStackLayout Spacing="6">
+                                <Label FontAttributes="Bold" TextColor="#007a55">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="📍 {0} | 🌡️ {1}°{2}">
+                                            <Binding Path="DisplayLocation" />
+                                            <Binding Path="Temperature" />
+                                            <Binding Path="Unit" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                                <Label Text="{Binding RecordedAt, StringFormat='📅 {0:dd/MM/yyyy HH:mm}'}"
+                                       FontSize="12"
+                                       TextColor="#666" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Paginação -->
+            <HorizontalStackLayout Spacing="10" Padding="0,10">
+
+                <Button Text="← Anterior"
+                        Command="{Binding PreviousPageCommand}"
+                        BackgroundColor="#007a55"
+                        TextColor="White"
+                        CornerRadius="8"/>
+
+                <Label x:Name="PageLabel"
+                       Text="{Binding PaginationInfo}"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"
+                       TextColor="#007a55" />
+
+                <Button Text="Próximo →"
+                        Command="{Binding NextPageCommand}"
+                        BackgroundColor="#007a55"
+                        TextColor="White"
+                        CornerRadius="8"/>
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
